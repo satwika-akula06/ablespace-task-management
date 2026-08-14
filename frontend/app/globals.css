@@ -34,6 +34,12 @@
     --ring: 221.2 83.2% 53.3%;
 
     --radius: 0.625rem;
+
+    --shadow-xs-offset-x: 0px;
+    --shadow-xs-offset-y: 1px;
+    --shadow-xs-blur-radius: 2px;
+    --shadow-xs-spread-radius: 0px;
+    --shadow-xs-color: rgba(0, 0, 0, 0.05);
   }
 
   .dark {

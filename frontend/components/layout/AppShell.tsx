@@ -10,11 +10,9 @@ import { useTheme } from "@/lib/themeContext";
 
 interface AppShellProps {
   children: React.ReactNode;
-  onAddTaskClick?: () => void;
-  onToggleFieldsMenu?: () => void;
 }
 
-export function AppShell({ children, onAddTaskClick, onToggleFieldsMenu }: AppShellProps) {
+export function AppShell({ children }: AppShellProps) {
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
@@ -42,7 +40,7 @@ export function AppShell({ children, onAddTaskClick, onToggleFieldsMenu }: AppSh
     return (
       <div className="flex h-screen w-full items-center justify-center bg-background">
         <div className="flex flex-col items-center gap-3">
-          <div className="h-8 w-8 animate-spin rounded-full border-4 border-primary border-t-transparent" />
+          <div className="h-8 w-8 animate-spin rounded-full border-4 border-[#171717] dark:border-primary border-t-transparent" />
           <p className="text-sm text-muted-foreground font-medium">Loading workspace...</p>
         </div>
       </div>
@@ -51,21 +49,21 @@ export function AppShell({ children, onAddTaskClick, onToggleFieldsMenu }: AppSh
 
   return (
     <div className="flex h-screen w-full overflow-hidden bg-background">
-      {/* Reusable Sidebar Component */}
+      {/* 256px Sidebar */}
       <Sidebar
         user={user}
         isOpen={mobileSidebarOpen}
         onClose={() => setMobileSidebarOpen(false)}
       />
 
-      {/* Main Content Body */}
+      {/* Main Area (Fill remaining width) */}
       <div className="flex flex-1 flex-col overflow-hidden">
+        {/* 64px Header */}
         <Header
           onToggleMobileSidebar={() => setMobileSidebarOpen((prev) => !prev)}
-          onAddTaskClick={onAddTaskClick}
-          onToggleFieldsMenu={onToggleFieldsMenu}
         />
-        <main className="flex-1 overflow-y-auto p-4 lg:p-8 bg-background">
+        {/* Main Content Area */}
+        <main className="flex-1 overflow-y-auto bg-background">
           {children}
         </main>
       </div>
